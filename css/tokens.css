@@ -81,6 +81,21 @@
     --color-orange: #e8710a;
     --color-orange-soft: rgb(232 113 10 / 0.06);
 
+    /* Oferta limitada: amarillo anaranjado oscurecido con letras negras.
+       La barra va en degradado de --color-offer-deep a --color-offer. */
+    --color-offer: #d4911d;
+    --color-offer-deep: #c27d16;
+    --color-offer-soft: rgb(212 145 29 / 0.1);
+    --color-offer-line: rgb(212 145 29 / 0.5);
+    --color-offer-text: var(--color-black);
+
+    /* Tintas por las que pasa el "-50%" de la barra. Todas son oscuras para
+       que el número nunca se confunda con el ámbar del fondo. */
+    --color-offer-ink-1: var(--color-black);
+    --color-offer-ink-2: var(--color-blue-dark);
+    --color-offer-ink-3: #083d1d;
+    --color-offer-ink-4: #6e1424;
+
     /* Roles */
     /* Negro puro para el fondo: la portada se funde en él y el pie
        (--color-black) queda diferenciado. */
@@ -133,6 +148,7 @@
     --transition-base: 250ms ease;
     --transition-reveal: 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 
+    --z-offer-bar: 90; /* por debajo de la barra de navegación y del menú móvil */
     --z-nav: 100;
     --z-drawer: 110;
 }

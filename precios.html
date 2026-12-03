@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <script src="js/redireccion.js?v=2026-11-02"></script>
+    <script src="js/redireccion.js?v=2026-12-03-2"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Precios y Planes — WebCartaOnline</title>
@@ -11,14 +11,14 @@
     <meta name="theme-color" content="#0a0a0a">
 
     <!-- Favicon: .ico para compatibilidad amplia, .png para pantallas de alta densidad -->
-    <link rel="icon" href="Recursos/img/Logo/favicon.ico?v=2026-11-02" sizes="32x32">
-    <link rel="icon" href="Recursos/img/Logo/favicon.png?v=2026-11-02" type="image/png">
-    <link rel="apple-touch-icon" href="Recursos/img/Logo/favicon.png?v=2026-11-02">
+    <link rel="icon" href="Recursos/img/Logo/favicon.ico?v=2026-12-03-2" sizes="32x32">
+    <link rel="icon" href="Recursos/img/Logo/favicon.png?v=2026-12-03-2" type="image/png">
+    <link rel="apple-touch-icon" href="Recursos/img/Logo/favicon.png?v=2026-12-03-2">
 
     <!-- Google Sans servida desde el propio dominio (sin peticiones a Google) -->
     <link rel="preload" href="Recursos/fonts/GoogleSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="index.css?v=2026-11-02">
+    <link rel="stylesheet" href="index.css?v=2026-12-03-2">
 
     <!-- Guardián de la animación de entrada: marca el documento antes de pintar
          para que no haya parpadeo. Si el navegador no soporta IntersectionObserver
@@ -30,17 +30,19 @@
         }
     </script>
 
-    <!-- Componentes compartidos (cabecera y pie). Van SIN defer para que las
-         etiquetas <wco-header> y <wco-footer> se pinten junto con la página. -->
-    <script src="js/components/site-data.js?v=2026-11-02"></script>
-    <script src="js/components/atoms.js?v=2026-11-02"></script>
-    <script src="js/components/molecules.js?v=2026-11-02"></script>
-    <script src="js/components/organisms.js?v=2026-11-02"></script>
+    <!-- Componentes compartidos (cabecera, pie y barra de oferta). Van SIN defer
+         para que <wco-header>, <wco-footer> y <wco-offer-bar> se pinten junto
+         con la página. -->
+    <script src="js/components/site-data.js?v=2026-12-03-2"></script>
+    <script src="js/components/atoms.js?v=2026-12-03-2"></script>
+    <script src="js/components/molecules.js?v=2026-12-03-2"></script>
+    <script src="js/components/offer.js?v=2026-12-03-2"></script>
+    <script src="js/components/organisms.js?v=2026-12-03-2"></script>
 
-    <script src="js/navbar.js?v=2026-11-02" defer></script>
-    <script src="js/reveal.js?v=2026-11-02" defer></script>
-    <script src="js/background-lines.js?v=2026-11-02" defer></script>
-    <script src="js/card-glow.js?v=2026-11-02" defer></script>
+    <script src="js/navbar.js?v=2026-12-03-2" defer></script>
+    <script src="js/reveal.js?v=2026-12-03-2" defer></script>
+    <script src="js/background-lines.js?v=2026-12-03-2" defer></script>
+    <script src="js/card-glow.js?v=2026-12-03-2" defer></script>
 </head>
 
 <body>
@@ -62,6 +64,20 @@
                     </p>
                 </div>
 
+                <!-- ----- Oferta limitada: solo se ve mientras dura (js/components/offer.js) ----- -->
+                <div class="offer-note" id="oferta" data-offer-only data-reveal>
+                    <div>
+                        <p class="offer-note__eyebrow">Oferta limitada · Hasta el 31&nbsp;de&nbsp;enero</p>
+                        <p class="offer-note__title">50% de descuento en el pago de entrada</p>
+                        <p class="offer-note__text">
+                            El descuento se aplica <strong>solo al pago de entrada</strong>.
+                            El mantenimiento anual, el editor adminApp y los extras (como los idiomas)
+                            mantienen su precio de siempre.
+                        </p>
+                    </div>
+                    <p class="offer-note__discount" aria-hidden="true">-50%</p>
+                </div>
+
                 <div class="plans">
 
                     <!-- ----- Estático ------------------------------------- -->
@@ -69,7 +85,7 @@
                         <h2 class="plan__name">Estático</h2>
                         <p class="plan__tagline">Pensado para negocios constantes</p>
 
-                        <p><span class="plan__price">200€</span></p>
+                        <p><span class="plan__price" data-entry-price="200">200€</span></p>
                         <p class="plan__period">pago de entrada</p>
                         <p class="plan__maintenance"><strong>+ 12€ / año</strong> de mantenimiento (1€ al mes)</p>
 
@@ -90,7 +106,7 @@
                         <h2 class="plan__name">Básico</h2>
                         <p class="plan__tagline">Pensado para negocios cambiantes</p>
 
-                        <p><span class="plan__price">250€</span></p>
+                        <p><span class="plan__price" data-entry-price="250">250€</span></p>
                         <p class="plan__period">pago de entrada</p>
                         <p class="plan__maintenance"><strong>+ 24€ / año</strong> de mantenimiento (2€ al mes)</p>
 
@@ -113,7 +129,7 @@
                         <h2 class="plan__name">Completo</h2>
                         <p class="plan__tagline">Pensado para negocios exigentes</p>
 
-                        <p><span class="plan__price">300€</span></p>
+                        <p><span class="plan__price" data-entry-price="300">300€</span></p>
                         <p class="plan__period">pago de entrada</p>
                         <p class="plan__maintenance"><strong>+ 36€ / año</strong> de mantenimiento (3€ al mes)</p>
 
@@ -137,6 +153,8 @@
                     * Para editar la carta tú mismo necesitas el editor adminApp: 30€ / año (2,50€ al mes).
                     En el plan Completo, el primer año es gratis.
                     <br>El mantenimiento de cada plan se paga una vez al año.
+                    <span data-offer-only><br>Oferta limitada: el 50% de descuento solo se aplica al pago de entrada.
+                    El mantenimiento, el editor adminApp y los extras no cambian de precio.</span>
                     <br>Todos los precios son sin IVA (IVA no incluido).
                 </p>
 
@@ -164,9 +182,9 @@
                         <tbody>
                             <tr>
                                 <th class="table__cell table__cell--label" scope="row">Pago de entrada (una sola vez)</th>
-                                <td class="table__cell">200€</td>
-                                <td class="table__cell">250€</td>
-                                <td class="table__cell table__cell--featured">300€</td>
+                                <td class="table__cell" data-entry-price="200">200€</td>
+                                <td class="table__cell" data-entry-price="250">250€</td>
+                                <td class="table__cell table__cell--featured" data-entry-price="300">300€</td>
                             </tr>
                             <tr>
                                 <th class="table__cell table__cell--label" scope="row">Mantenimiento (se paga cada año)</th>
@@ -228,6 +246,9 @@
 
     <!-- Pie (js/components/organisms.js) -->
     <wco-footer></wco-footer>
+
+    <!-- Barra de la oferta limitada (js/components/organisms.js). Siempre la última. -->
+    <wco-offer-bar></wco-offer-bar>
 
 </body>
 

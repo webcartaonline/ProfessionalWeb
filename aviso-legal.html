@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <script src="js/redireccion.js?v=2026-11-02"></script>
+    <script src="js/redireccion.js?v=2026-12-03-2"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Aviso legal — WebCartaOnline</title>
@@ -11,14 +11,14 @@
     <meta name="theme-color" content="#0a0a0a">
 
     <!-- Favicon: .ico para compatibilidad amplia, .png para pantallas de alta densidad -->
-    <link rel="icon" href="Recursos/img/Logo/favicon.ico?v=2026-11-02" sizes="32x32">
-    <link rel="icon" href="Recursos/img/Logo/favicon.png?v=2026-11-02" type="image/png">
-    <link rel="apple-touch-icon" href="Recursos/img/Logo/favicon.png?v=2026-11-02">
+    <link rel="icon" href="Recursos/img/Logo/favicon.ico?v=2026-12-03-2" sizes="32x32">
+    <link rel="icon" href="Recursos/img/Logo/favicon.png?v=2026-12-03-2" type="image/png">
+    <link rel="apple-touch-icon" href="Recursos/img/Logo/favicon.png?v=2026-12-03-2">
 
     <!-- Google Sans servida desde el propio dominio (sin peticiones a Google) -->
     <link rel="preload" href="Recursos/fonts/GoogleSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="index.css?v=2026-11-02">
+    <link rel="stylesheet" href="index.css?v=2026-12-03-2">
 
     <!-- Guardián de la animación de entrada: marca el documento antes de pintar
          para que no haya parpadeo. Si el navegador no soporta IntersectionObserver
@@ -30,17 +30,19 @@
         }
     </script>
 
-    <!-- Componentes compartidos (cabecera y pie). Van SIN defer para que las
-         etiquetas <wco-header> y <wco-footer> se pinten junto con la página. -->
-    <script src="js/components/site-data.js?v=2026-11-02"></script>
-    <script src="js/components/atoms.js?v=2026-11-02"></script>
-    <script src="js/components/molecules.js?v=2026-11-02"></script>
-    <script src="js/components/organisms.js?v=2026-11-02"></script>
+    <!-- Componentes compartidos (cabecera, pie y barra de oferta). Van SIN defer
+         para que <wco-header>, <wco-footer> y <wco-offer-bar> se pinten junto
+         con la página. -->
+    <script src="js/components/site-data.js?v=2026-12-03-2"></script>
+    <script src="js/components/atoms.js?v=2026-12-03-2"></script>
+    <script src="js/components/molecules.js?v=2026-12-03-2"></script>
+    <script src="js/components/offer.js?v=2026-12-03-2"></script>
+    <script src="js/components/organisms.js?v=2026-12-03-2"></script>
 
-    <script src="js/navbar.js?v=2026-11-02" defer></script>
-    <script src="js/reveal.js?v=2026-11-02" defer></script>
-    <script src="js/background-lines.js?v=2026-11-02" defer></script>
-    <script src="js/card-glow.js?v=2026-11-02" defer></script>
+    <script src="js/navbar.js?v=2026-12-03-2" defer></script>
+    <script src="js/reveal.js?v=2026-12-03-2" defer></script>
+    <script src="js/background-lines.js?v=2026-12-03-2" defer></script>
+    <script src="js/card-glow.js?v=2026-12-03-2" defer></script>
 </head>
 
 <body>
@@ -104,6 +106,9 @@
 
     <!-- Pie (js/components/organisms.js) -->
     <wco-footer></wco-footer>
+
+    <!-- Barra de la oferta limitada (js/components/organisms.js). Siempre la última. -->
+    <wco-offer-bar></wco-offer-bar>
 
 </body>
 

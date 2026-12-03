@@ -1,12 +1,14 @@
 /* ==========================================================================
    ORGANISMOS — Bloques completos que se repiten en todas las páginas:
-   cabecera (skip-link + navbar + ventana de navegación móvil) y pie.
+   cabecera (skip-link + navbar + ventana de navegación móvil), pie y
+   barra de la oferta limitada.
 
    Se registran como etiquetas propias para usarlas en el HTML:
 
        <wco-header current="precios.html"></wco-header>
        ...
        <wco-footer></wco-footer>
+       <wco-offer-bar></wco-offer-bar>   (siempre la última del <body>)
 
    Al conectarse, cada etiqueta se sustituye por su HTML final, así el DOM
    queda idéntico al marcado de siempre y el CSS y js/navbar.js funcionan
@@ -22,6 +24,7 @@
     var site = WCO.site;
     var atoms = WCO.atoms;
     var molecules = WCO.molecules;
+    var offer = WCO.offer;
 
     var MENU_ID = "menu-movil";
     var CONTENT_ID = "contenido";
@@ -90,6 +93,31 @@
                 "</div>" +
                 "</footer>"
             );
+        },
+
+        // Barra inferior de la oferta: título y descripción a la izquierda,
+        // descuento a la derecha. Toda la barra lleva a Precios y Planes.
+        offerBar: function () {
+            var data = site.offer;
+            var hiddenText = data.percent + "% de descuento. " + data.linkLabel;
+
+            return (
+                '<aside class="offer-bar" aria-label="' + atoms.escape(data.title) + '">' +
+                '<a class="offer-bar__link" href="' + atoms.escape(data.href) + '">' +
+                '<span class="offer-bar__inner">' +
+                '<span class="offer-bar__text">' +
+                '<strong class="offer-bar__title">' + atoms.escape(data.title) + "</strong>" +
+                '<span class="offer-bar__description">' + atoms.escape(data.description) +
+                ' <span class="offer-bar__arrow" aria-hidden="true">→</span></span>' +
+                '<span class="visually-hidden">' + atoms.escape(hiddenText) + "</span>" +
+                "</span>" +
+                '<span class="offer-bar__discount" aria-hidden="true">' +
+                '<span class="offer-3d">' + atoms.escape(offer.discountLabel()) + "</span>" +
+                "</span>" +
+                "</span>" +
+                "</a>" +
+                "</aside>"
+            );
         }
     };
 
@@ -128,5 +156,10 @@
 
     define("wco-footer", function () {
         return WCO.organisms.footer();
+    });
+
+    // Sin oferta activa la etiqueta se sustituye por nada.
+    define("wco-offer-bar", function () {
+        return offer.isActive() ? WCO.organisms.offerBar() : "";
     });
 })();

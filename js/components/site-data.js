@@ -39,6 +39,21 @@
             { href: "privacidad.html", label: "Privacidad" }
         ],
 
+        // Oferta limitada. Mientras está activa se ve la barra inferior en
+        // todas las páginas y los pagos de entrada salen rebajados en
+        // Precios y Planes (js/components/offer.js). Al pasar endsAt todo
+        // vuelve solo a la normalidad. Para otra oferta, cambia estos datos.
+        offer: {
+            percent: 50,
+            // Termina al acabar el 31 de enero de 2027 (hora de España).
+            endsAt: "2027-02-01T00:00:00+01:00",
+            title: "Oferta limitada",
+            // \u00a0 es un espacio que impide partir "31 de enero" en dos líneas.
+            description: "Pago de entrada a mitad de precio hasta el 31\u00a0de\u00a0enero",
+            href: "precios.html#oferta",
+            linkLabel: "Ver precios y planes"
+        },
+
         footer: {
             navHeading: "Navegación",
             contactHeading: "Contacto",

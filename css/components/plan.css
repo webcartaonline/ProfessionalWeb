@@ -71,6 +71,12 @@
     letter-spacing: var(--letter-spacing-tight);
 }
 
+/* Precio rebajado (oferta): el anterior tachado va pequeño encima del nuevo. */
+.plan__price .offer-price__before {
+    font-size: var(--font-size-400);
+    letter-spacing: normal;
+}
+
 .plan__period {
     color: rgb(255 255 255 / 0.5);
     font-size: 0.82rem;
