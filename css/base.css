@@ -165,9 +165,15 @@ p {
     }
 }
 
-/* ----- Barra de desplazamiento propia (carriles horizontales) ----------- */
+/* ----- Barra de desplazamiento propia (carriles horizontales) -----------
+   position: relative hace del carril el bloque contenedor de todo lo que
+   lleva dentro. Sin él, los elementos con position: absolute (p. ej. los
+   textos .visually-hidden de los precios rebajados) se escapan del recorte
+   del carril, ensanchan la página y el móvil la descuadra al hacer scroll.
+   ------------------------------------------------------------------------ */
 
 .scroller {
+    position: relative;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch; /* inercia al deslizar en iOS */

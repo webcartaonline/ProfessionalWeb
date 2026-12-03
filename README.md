@@ -7,7 +7,7 @@ carga con `?v=AAAA-MM-DD` (en los `.html` y en los `@import` de `index.css`).
 
 Cuando cambies CSS o JS, cambia esa fecha en todos los archivos por la del día:
 
-    grep -rl "?v=2026-12-03-2" --include=*.html --include=index.css . | xargs sed -i "s/?v=2026-12-03-2/?v=NUEVA-FECHA/g"
+    grep -rl "?v=2026-12-03-3" --include=*.html --include=index.css . | xargs sed -i "s/?v=2026-12-03-3/?v=NUEVA-FECHA/g"
 
 ## Oferta limitada
 
